@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>林冠妤 | 屏科大工管系產學合作平台</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #003366;      /* 屏科藍 / 專業感 */
+            --secondary: #f39c12;    /* 轉型橘 / 行動感 */
+            --success: #27ae60;      /* 繳交成功綠 */
+            --bg-light: #f4f7f9;
+            --text-dark: #2c3e50;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Noto Sans TC', 'Roboto', sans-serif;
+            margin: 0;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.7;
+        }
+
+        /* 導覽列 */
+        nav {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .nav-container {
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        .logo { font-weight: 700; font-size: 1.3rem; color: var(--primary); letter-spacing: 1px; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            margin-left: 25px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--secondary); }
+
+        /* 主視覺 */
+        header {
+            background: linear-gradient(rgba(0,51,102,0.85), rgba(0,51,102,0.85)), 
+                        url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 180px 20px 120px;
+            text-align: center;
+        }
+        .header-content h1 { font-size: 3rem; margin: 0; }
+        .header-content p { font-size: 1.2rem; margin: 20px 0; opacity: 0.9; }
+
+        .container { max-width: 1100px; margin: auto; padding: 80px 20px; }
+
+        /* 標題裝飾 */
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 2.2rem; color: var(--primary); margin-bottom: 10px; }
+        .section-title .bar { width: 50px; height: 4px; background: var(--secondary); margin: auto; }
+
+        /* 核心能力 */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .card i { font-size: 3rem; color: var(--secondary); margin-bottom: 20px; }
+
+        /* 產學專案案例 */
+        .case-study {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 6px solid var(--primary);
+        }
+        .case-tag { background: #eef2f7; color: var(--primary); padding: 4px 12px; border-radius: 5px; font-size: 0.85rem; font-weight: bold; }
+
+        /* 重要：作業繳交區塊 */
+        .submission-box {
+            background: var(--white);
+            border: 2px dashed #cbd5e0;
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        .upload-icon { font-size: 4rem; color: var(--success); margin-bottom: 20px; }
+        .submission-guideline {
+            text-align: left;
+            max-width: 600px;
+            margin: 30px auto;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* 按鈕設計 */
+        .btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
+        }
+        .btn:hover { background: #e67e22; transform: scale(1.05); }
+        .btn-success { background: var(--success); box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3); }
+        .btn-success:hover { background: #219150; }
+
+        /* 頁尾 */
+        footer { background: var(--primary); color: white; padding: 60px 20px; text-align: center; }
+        
+        @media (max-width: 768px) {
+            .header-content h1 { font-size: 2.2rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo">NPTSU IEM | 林冠妤</div>
+            <div class="nav-links">
+                <a href="#about">關於</a>
+                <a href="#services">核心能力</a>
+                <a href="#projects">產學案例</a>
+                <a href="#submit">作業繳交</a>
+            </div>
+        </div>
+    </nav>
+
+    <header id="about">
+        <div class="header-content">
+            <h1>工業管理 × 數位轉型</h1>
+            <p>國立屏東科技大學工業管理系 | 產學合作與實務研究平台</p>
+            <a href="#submit" class="btn">立即上傳專案資料</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <section id="services">
+            <div class="section-title">
+                <h2>核心服務與專長</h2>
+                <div class="bar"></div>
+            </div>
+            <div class="grid">
+                <div class="card">
+                    <i class="fas fa-microchip"></i>
+                    <h3>數位轉型診斷</h3>
+                    <p>評估企業數位成熟度，規劃符合成本效益的智慧化升級路徑。</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-project-diagram"></i>
+                    <h3>精實流程改善</h3>
+                    <p>導入價值流圖 (VSM) 分析，消除無效工序，提升產線稼動率。</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-database"></i>
+                    <h3>數據驅動決策</h3>
+                    <p>運用工業數據分析，精準預測庫存需求與優化排程邏輯。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <div class="section-title">
+                <h2>產學案例研究</h2>
+                <div class="bar"></div>
+            </div>
+            
+            <div class="case-study">
+                <span class="case-tag">自動化優化</span>
+                <h3>[案例] 傳統金屬加工廠數位看板導入案</h3>
+                <p><strong>痛點：</strong> 現場資訊不透明，導致管理者無法即時排除生產異常。</p>
+                <p><strong>解決方案：</strong> 建立即時數據採集系統，結合目視化看板顯示 OEE 數據。</p>
+                <p><strong>成果：</strong> 異常反應時間降低 40%，管理效率顯著提升。</p>
+            </div>
+
+            <div class="case-study">
+                <span class="case-tag">精實生產</span>
+                <h3>[案例] 零件組裝線 U 型佈置重構專案</h3>
+                <p><strong>痛點：</strong> 搬運距離過長，人員走動頻繁導致體力浪費。</p>
+                <p><strong>解決方案：</strong> 重新規劃工作站，導入一人多機 (Multi-machine handling) 模式。</p>
+                <p><strong>成果：</strong> 搬運浪費降低 60%，人均產出提升 25%。</p>
+            </div>
+        </section>
+
+        <section id="submit">
+            <div class="section-title">
+                <h2>作業與報告上傳區</h2>
+                <div class="bar"></div>
+            </div>
+
+            <div class="submission-box">
+                <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                <h3>產學合作資料入口</h3>
+                <p>本區塊供合作企業與專案成員繳交定期報告、實驗數據與作業檔案。</p>
+                
+                <div class="submission-guideline">
+                    <strong>📁 上傳規範說明：</strong>
+                    <ul>
+                        <li>檔案命名：<strong>日期_姓名_專案名稱</strong> (例: 20260325_林冠妤_精實診斷報告)</li>
+                        <li>支援格式：PDF (報告類)、XLSX (數據類)、ZIP (大型專案包)</li>
+                        <li>檔案限制：單一檔案大小請勿超過 50MB</li>
+                    </ul>
+                </div>
+
+                <a href="https://forms.gle/YOUR_GOOGLE_FORM_ID" target="_blank" class="btn btn-success">
+                    <i class="fas fa-paper-plane"></i> 點擊開始上傳資料
+                </a>
+                
+                <p style="margin-top: 20px; font-size: 0.85rem; color: #7f8c8d;">
+                    <i class="fas fa-lock"></i> 所有上傳資料受加密保護，僅限專案負責人存取。
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container" style="padding: 0;">
+            <h3>林冠妤 | 國立屏東科技大學工業管理系</h3>
+            <p>智慧製造與管理研究室 (IEM Lab)</p>
+            <p style="opacity: 0.7; font-size: 0.9rem; margin-top: 20px;">
+                &copy; 2026 Lin Guan-Yu. Inspired by Sonic Wu's Framework.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
